@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMW Sales Report</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f3;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: black;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .car {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            padding: 8px;
+            background-color: #0066b1;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004a80;
+        }
+
+        #report {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>BMW Sales Report</h1>
+
+<div class="container" id="carList"></div>
+
+<div id="report">
+    <h2>📊 Sales Summary</h2>
+    <p id="salesItems">No sales recorded</p>
+    <p id="totalRevenue"></p>
+</div>
+
+<script>
+
+    // BMW Car Sales Data
+    let cars = [
+        {name: "BMW X1", price: 4500000},
+        {name: "BMW X5", price: 8500000},
+        {name: "BMW M4", price: 12000000},
+        {name: "BMW i7", price: 15000000}
+    ];
+
+    let sales = [];
+
+    // Display cars
+    function displayCars() {
+        let output = "";
+
+        for (let i = 0; i < cars.length; i++) {
+            output += `
+                <div class="car">
+                    <h3>${cars[i].name}</h3>
+                    <p>Price: ₹${cars[i].price}</p>
+                    <button onclick="recordSale(${i})">Record Sale</button>
+                </div>
+            `;
+        }
+
+        document.getElementById("carList").innerHTML = output;
+    }
+
+    // Record a sale
+    function recordSale(index) {
+        sales.push(cars[index]);
+        updateReport();
+    }
+
+    // Update sales report
+    function updateReport() {
+
+        let total = 0;
+        let items = "";
+
+        for (let i = 0; i < sales.length; i++) {
+            items += sales[i].name + " - ₹" + sales[i].price + "<br>";
+            total += sales[i].price;
+        }
+
+        if (sales.length === 0) {
+            document.getElementById("salesItems").innerHTML = "No sales recorded";
+            document.getElementById("totalRevenue").innerHTML = "";
+        } 
+        else {
+            document.getElementById("salesItems").innerHTML = items;
+
+            if (total > 20000000) {
+                document.getElementById("totalRevenue").innerHTML =
+                    "Total Revenue: ₹" + total + " (High Sales Achieved!)";
+            } 
+            else {
+                document.getElementById("totalRevenue").innerHTML =
+                    "Total Revenue: ₹" + total;
+            }
+        }
+    }
+
+    // Initial display
+    displayCars();
+
+</script>
+
+</body>
+</html>
